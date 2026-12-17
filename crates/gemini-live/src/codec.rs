@@ -672,9 +672,9 @@ mod tests {
         }"#;
         let msg = decode(json).unwrap();
         let u = msg.usage_metadata.unwrap();
-        assert_eq!(u.response_token_count, 50);
+        assert_eq!(u.candidates_token_count, 50);
         assert_eq!(
-            u.response_tokens_details,
+            u.candidates_tokens_details,
             Some(vec![ModalityTokenCount {
                 modality: "AUDIO".into(),
                 token_count: 50,
