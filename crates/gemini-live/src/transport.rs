@@ -381,7 +381,7 @@ impl Connection {
 pub(crate) fn install_rustls_crypto_provider() {
     // Idempotent. Needed both for WebSocket TLS and feature-gated token
     // helpers that perform HTTPS token refreshes before the socket exists.
-    let _ = rustls::crypto::ring::default_provider().install_default();
+    let _ = rustls::crypto::aws_lc_rs::default_provider().install_default();
 }
 
 async fn build_request(config: &TransportConfig) -> Result<Request<()>, ConnectError> {

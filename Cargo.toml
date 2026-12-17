@@ -16,7 +16,7 @@ gemini-live-tools = { path = "crates/gemini-live-tools", version = "0.1.9" }
 
 tokio = { version = "1.51", features = ["full"] }
 tokio-tungstenite = { version = "0.29", features = ["rustls-tls-webpki-roots"] }
-rustls = { version = "0.23", features = ["ring"], default-features = false }
+rustls = { version = "0.23", features = ["aws_lc_rs"], default-features = false }
 futures-util = "0.3"
 reqwest = { version = "0.13", features = ["json"] }
 url = "2.5"
