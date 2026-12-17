@@ -204,7 +204,8 @@ pub struct UsageMetadata {
     pub prompt_token_count: u32,
     #[serde(default)]
     pub cached_content_token_count: u32,
-    #[serde(default)]
+    /// Vertex AI sends this count as `candidatesTokenCount`.
+    #[serde(default, alias = "candidatesTokenCount")]
     pub response_token_count: u32,
     #[serde(default)]
     pub tool_use_prompt_token_count: u32,
@@ -216,7 +217,8 @@ pub struct UsageMetadata {
     pub prompt_tokens_details: Option<Vec<ModalityTokenCount>>,
     #[serde(default)]
     pub cache_tokens_details: Option<Vec<ModalityTokenCount>>,
-    #[serde(default)]
+    /// Vertex AI sends these details as `candidatesTokensDetails`.
+    #[serde(default, alias = "candidatesTokensDetails")]
     pub response_tokens_details: Option<Vec<ModalityTokenCount>>,
     #[serde(default)]
     pub tool_use_prompt_tokens_details: Option<Vec<ModalityTokenCount>>,

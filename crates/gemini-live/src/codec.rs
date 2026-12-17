@@ -658,6 +658,30 @@ mod tests {
         assert_eq!(u.cached_content_token_count, 0);
     }
 
+    /// Vertex AI names the response counts after the generateContent
+    /// candidates, and missing them would silently report no output tokens.
+    #[test]
+    fn decode_vertex_usage_metadata() {
+        let json = r#"{
+            "usageMetadata": {
+                "promptTokenCount": 100,
+                "candidatesTokenCount": 50,
+                "totalTokenCount": 150,
+                "candidatesTokensDetails": [{"modality": "AUDIO", "tokenCount": 50}]
+            }
+        }"#;
+        let msg = decode(json).unwrap();
+        let u = msg.usage_metadata.unwrap();
+        assert_eq!(u.response_token_count, 50);
+        assert_eq!(
+            u.response_tokens_details,
+            Some(vec![ModalityTokenCount {
+                modality: "AUDIO".into(),
+                token_count: 50,
+            }])
+        );
+    }
+
     #[test]
     fn decode_error() {
         let json = r#"{"error":{"message":"rate limit exceeded"}}"#;
